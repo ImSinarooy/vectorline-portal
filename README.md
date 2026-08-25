@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vectorline — Espace client (prototype frontend)
 
-## Getting Started
+Prototype interactif du portail client Vectorline (phase 1 : frontend uniquement,
+données mock, aucun backend).
 
-First, run the development server:
+## Stack
+
+- Next.js 15 (App Router) · React 19 · TypeScript
+- Tailwind CSS 3 (tokens centralisés dans `tailwind.config.ts`)
+- lucide-react pour les icônes
+
+## Démarrage
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/
+    page.tsx                    Tableau de bord
+    projets/                    Liste des projets + détail /projets/[id]
+    documents/                  Fichiers (plans, STEP, DWG, DXF, STL, ZIP)
+    validations/                Approbations client (état local)
+    notifications/              Centre de notifications
+    profil/                     Profil & paramètres
+    factures/                   Factures
+  components/
+    layout/                     Sidebar, PageTitle, modale de contact
+    project/                    ProjectHero, Timeline, ProjectCard, CurrentStageCard
+    documents/                  DocumentRow, FileIcon
+    activity/                   ActivityItem, NotificationItem
+    validations/                ValidationCard
+    ui/                         Button, Card, StatusBadge, ProgressIndicator, Modal, Field, UserAvatar
+  lib/
+    types.ts                    Modèle de données
+    labels.ts                   Libellés et tonalités de statut
+    navigation.ts               Navigation de la sidebar
+    mock/                       Données de démonstration (projets, documents, activité, validations, utilisateur)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Remplacement des données mock
 
-## Learn More
+Les pages ne lisent jamais les mocks directement dans les composants d'UI : les
+`page.tsx` (composants serveur) importent depuis `src/lib/mock/*` et passent les
+données typées aux vues. Brancher une API ou une base revient à remplacer ces
+imports par des appels asynchrones, sans toucher aux composants.
 
-To learn more about Next.js, take a look at the following resources:
+## Design
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les tokens (couleurs pétrole/navy, rayons, ombres, espacements) sont définis dans
+`tailwind.config.ts` et repris partout. Le logo et l'illustration technique de la
+bannière sont extraits des maquettes fournies (`public/brand/`).
